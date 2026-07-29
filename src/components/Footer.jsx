@@ -100,7 +100,7 @@ export default function Footer() {
 
         {/* SERVICES / STACK */}
         <div>
-          
+        
         </div>
 
         {/* SOCIAL */}
