@@ -1,11 +1,16 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+<<<<<<< HEAD
   darkMode: "class",
+=======
+   darkMode: "class", 
+>>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
+<<<<<<< HEAD
     extend: {
       colors: {
         base: {
@@ -79,3 +84,9 @@ module.exports = {
   },
   plugins: [],
 };
+=======
+    extend: {},
+  },
+  plugins: [],
+}
+>>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2

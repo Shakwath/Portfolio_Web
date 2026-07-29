@@ -1,9 +1,13 @@
+<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
+=======
+>>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+<<<<<<< HEAD
 :root {
   --bg: #050816;
   --primary: #10b981;
@@ -135,3 +139,6 @@ h1, h2, h3, h4, .font-display {
     scroll-behavior: auto !important;
   }
 }
+=======
+
+>>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2

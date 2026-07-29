@@ -22,6 +22,7 @@
     />
     <meta name="author" content="Md Shakwath" />
 
+<<<<<<< HEAD
     <meta name="theme-color" content="#050816" />
     <script>
       document.documentElement.classList.add("dark");
@@ -29,6 +30,24 @@
   </head>
 
   <body class="bg-[#050816] text-[#F8FAFC] transition-colors duration-500">
+=======
+    <!-- ✅ Tailwind prefers dark mode control via class -->
+    <script>
+      // Ensure dark mode persists between reloads
+      if (
+        localStorage.theme === "dark" ||
+        (!("theme" in localStorage) &&
+          window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      } else {
+        document.documentElement.classList.remove("dark");
+      }
+    </script>
+  </head>
+
+  <body class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-500">
+>>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
