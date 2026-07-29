@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
     "emailjs-com": "^3.2.0",
     "framer-motion": "^12.38.0",
     "gsap": "^3.15.0",
@@ -20,14 +22,8 @@
     "react-dom": "^19.1.1",
     "react-icons": "^5.6.0",
     "react-toastify": "^11.1.0",
-<<<<<<< HEAD
     "react-type-animation": "^3.2.0",
-    "three": "^0.169.0",
-    "@react-three/fiber": "^9.6.1",
-    "@react-three/drei": "^10.7.7"
-=======
-    "react-type-animation": "^3.2.0"
->>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
