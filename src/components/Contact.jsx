@@ -48,7 +48,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-28 text-ink overflow-hidden"
+      className="relative py-16 sm:py-20 lg:py-28 text-ink overflow-hidden"
     >
       {/* BACKGROUND */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
@@ -58,7 +58,7 @@ export default function Contact() {
         <div className="absolute inset-0 bg-grid" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* TITLE */}
         <motion.div
           initial={{ opacity: 0, y: -30 }}
@@ -70,23 +70,21 @@ export default function Contact() {
           <p className="eyebrow text-secondary text-xs sm:text-sm mb-3">
             LET'S CONNECT
           </p>
-          <h2 className="font-display text-4xl md:text-6xl font-bold">
-            Get In <span className="text-gradient">Touch</span>
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">                Get In <span className="text-gradient">Touch</span>
           </h2>
           <div className="w-24 h-1 rounded-full mx-auto mt-6 bg-gradient-to-r from-primary to-secondary" />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
           {/* LEFT INFO */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="glass-card rounded-3xl p-8 space-y-8"
-          >
+           className="glass-card rounded-3xl p-5 sm:p-6 lg:p-8 space-y-6">
             <div>
-              <h3 className="text-2xl font-bold text-primary font-display mb-3">
+              <h3 className="text-xl sm:text-2xl font-bold text-primary font-display mb-3">
                 Contact Information
               </h3>
               <p className="text-ink-muted">
@@ -102,17 +100,16 @@ export default function Contact() {
                 { icon: <Phone size={18} />, text: "+8801609-503460" },
                 { icon: <MapPin size={18} />, text: "Chittagong, Bangladesh" },
               ].map((item, i) => (
-                <div key={i} className="flex items-center gap-4">
-                  <div className="w-12 h-12 flex items-center justify-center rounded-2xl glass text-primary">
-                    {item.icon}
+                <div key={i} className="flex items-start sm:items-center gap-3 sm:gap-4">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl sm:rounded-2xl glass text-primary">                    {item.icon}
                   </div>
-                  <p className="text-ink-muted">{item.text}</p>
+                 <p className="text-sm sm:text-base text-ink-muted break-all">{item.text}</p>
                 </div>
               ))}
             </div>
 
             {/* SOCIAL */}
-            <div className="flex gap-4 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               {[
                 { icon: <Github size={18} />, link: "https://github.com/Shakwath" },
                 { icon: <Linkedin size={18} />, link: "#" },
@@ -124,9 +121,7 @@ export default function Contact() {
                   href={s.link}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-11 h-11 flex items-center justify-center rounded-2xl glass hover:border-primary/40 hover:text-primary transition"
-                >
-                  {s.icon}
+                  className="w-11 h-11 flex items-center justify-center rounded-2xl glass">
                 </a>
               ))}
             </div>
@@ -139,7 +134,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="glass-card rounded-3xl p-8 space-y-5"
+           className="glass-card rounded-3xl p-5 sm:p-6 lg:p-8 space-y-5"
           >
             <input
               name="name"
