@@ -1,18 +1,14 @@
-<<<<<<< HEAD
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-=======
->>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-<<<<<<< HEAD
 :root {
   --bg: #050816;
-  --primary: #10b981;
-  --secondary: #22d3ee;
-  --accent: #f59e0b;
+  --primary: #028816;
+  --secondary: #0282955d;
+  --accent: #f69003;
   --text: #f8fafc;
 }
 
@@ -86,7 +82,7 @@ h1, h2, h3, h4, .font-display {
 
 /* ---------- Gradient text ---------- */
 .text-gradient {
-  background: linear-gradient(90deg, #10b981, #22d3ee);
+  background: linear-gradient(90deg, #09ad2c, #099db4);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -125,12 +121,18 @@ h1, h2, h3, h4, .font-display {
 }
 
 /* ---------- Grid backdrop ---------- */
-.bg-grid {
-  background-image: linear-gradient(rgba(248, 250, 252, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(248, 250, 252, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
 
+.bg-grid {
+  background-image:
+    radial-gradient(circle at center, rgba(16,185,129,.08) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+
+  background-size:
+    24px 24px,
+    96px 96px,
+    96px 96px;
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -139,6 +141,3 @@ h1, h2, h3, h4, .font-display {
     scroll-behavior: auto !important;
   }
 }
-=======
-
->>>>>>> 332e5103e546a30a1a7eed3665ed73e5e8a832a2

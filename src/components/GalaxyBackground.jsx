@@ -291,7 +291,7 @@ export default function GalaxyBackground() {
 
       {/* Background Glow */}
 
-      <div className="fixed inset-0 z-0 pointer-events-none">
+      <div className="pointer-events-none absolute inset-0">
 
         <div
           className="
