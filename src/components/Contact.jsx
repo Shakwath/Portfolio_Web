@@ -5,29 +5,38 @@ import {
   Mail,
   Phone,
   MapPin,
-  Github,
-  Linkedin,
-  Instagram,
-  Twitter,
   Send,
 } from "lucide-react";
+
+import {
+  FaGithub,
+  FaLinkedin,
+  FaInstagram,
+  FaTwitter,
+} from "react-icons/fa";
 
 export default function Contact() {
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setLoading(true);
 
     const form = e.target;
     const formData = new FormData(form);
 
     try {
-      const res = await fetch("https://formspree.io/f/mkgplekj", {
-        method: "POST",
-        body: formData,
-        headers: { Accept: "application/json" },
-      });
+      const res = await fetch(
+        "https://formspree.io/f/mkgplekj",
+        {
+          method: "POST",
+          body: formData,
+          headers: {
+            Accept: "application/json",
+          },
+        }
+      );
 
       if (res.ok) {
         toast.success("Message sent successfully 🚀");
@@ -35,6 +44,7 @@ export default function Contact() {
       } else {
         toast.error("Failed to send message ❌");
       }
+
     } catch (error) {
       toast.error("Something went wrong ❌");
     } finally {
@@ -42,106 +52,270 @@ export default function Contact() {
     }
   };
 
+
   const inputClasses =
     "w-full px-5 py-3.5 rounded-2xl bg-white/5 border border-white/10 outline-none text-ink placeholder:text-ink-muted focus:border-primary/50 focus:bg-white/[0.07] transition";
+
+
+  const contactInfo = [
+    {
+      icon: <Mail size={20}/>,
+      text: "shakawathhossain0@gmail.com",
+    },
+    {
+      icon: <Phone size={20}/>,
+      text: "+8801609-503460",
+    },
+    {
+      icon: <MapPin size={20}/>,
+      text: "Chittagong, Bangladesh",
+    },
+  ];
+
+
+  const socials = [
+    {
+      icon: <FaGithub size={20}/>,
+      link: "https://github.com/Shakwath",
+    },
+    {
+      icon: <FaLinkedin size={20}/>,
+      link: "https://linkedin.com/",
+    },
+    {
+      icon: <FaTwitter size={20}/>,
+      link: "#",
+    },
+    {
+      icon: <FaInstagram size={20}/>,
+      link: "#",
+    },
+  ];
+
 
   return (
     <section
       id="contact"
-      className="relative py-16 sm:py-20 lg:py-28 text-ink overflow-hidden"
+      className="relative py-20 lg:py-28 overflow-hidden text-ink"
     >
-      {/* BACKGROUND */}
+
+      {/* Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute inset-0 bg-base-bg/55" />
-        <div className="absolute w-[320px] h-[320px] bg-primary/10 blur-[140px] rounded-full top-10 left-10" />
-        <div className="absolute w-[320px] h-[320px] bg-secondary/10 blur-[140px] rounded-full bottom-10 right-10" />
+
+        <div className="absolute top-10 left-10 w-[320px] h-[320px] rounded-full bg-primary/10 blur-[140px]" />
+
+        <div className="absolute bottom-10 right-10 w-[320px] h-[320px] rounded-full bg-secondary/10 blur-[140px]" />
+
         <div className="absolute inset-0 bg-grid" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+
+      <div className="max-w-7xl mx-auto px-6">
+
+
         {/* TITLE */}
         <motion.div
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
+          initial={{
+            opacity:0,
+            y:-30
+          }}
+          whileInView={{
+            opacity:1,
+            y:0
+          }}
+          transition={{
+            duration:.7
+          }}
+          viewport={{
+            once:true
+          }}
           className="text-center mb-16"
         >
-          <p className="eyebrow text-secondary text-xs sm:text-sm mb-3">
+
+          <p className="eyebrow text-secondary text-sm mb-3">
             LET'S CONNECT
           </p>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold">                Get In <span className="text-gradient">Touch</span>
+
+
+          <h2 className="font-display text-4xl md:text-6xl font-bold">
+            Get In
+            <span className="text-gradient">
+              {" "}Touch
+            </span>
           </h2>
-          <div className="w-24 h-1 rounded-full mx-auto mt-6 bg-gradient-to-r from-primary to-secondary" />
+
+
+          <div className="w-24 h-1 mx-auto mt-6 rounded-full bg-gradient-to-r from-primary to-secondary"/>
+
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-10">
-          {/* LEFT INFO */}
+
+
+
+        <div className="grid lg:grid-cols-2 gap-10">
+
+
+
+          {/* LEFT SIDE */}
+
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-           className="glass-card rounded-3xl p-5 sm:p-6 lg:p-8 space-y-6">
+
+            initial={{
+              opacity:0,
+              x:-50
+            }}
+
+            whileInView={{
+              opacity:1,
+              x:0
+            }}
+
+            transition={{
+              duration:.7
+            }}
+
+            viewport={{
+              once:true
+            }}
+
+            className="glass-card rounded-3xl p-8 space-y-8"
+
+          >
+
+
             <div>
-              <h3 className="text-xl sm:text-2xl font-bold text-primary font-display mb-3">
+
+              <h3 className="text-2xl font-bold text-primary font-display mb-3">
                 Contact Information
               </h3>
+
+
               <p className="text-ink-muted">
-                Feel free to contact me anytime. I'll reply as soon as
-                possible.
+                Feel free to contact me anytime. I'll reply as soon as possible.
               </p>
+
             </div>
 
-            {/* INFO ITEMS */}
-            <div className="space-y-4">
-              {[
-                { icon: <Mail size={18} />, text: "shakawathhossain0@gmail.com" },
-                { icon: <Phone size={18} />, text: "+8801609-503460" },
-                { icon: <MapPin size={18} />, text: "Chittagong, Bangladesh" },
-              ].map((item, i) => (
-                <div key={i} className="flex items-start sm:items-center gap-3 sm:gap-4">
-            <div className="w-10 h-10 sm:w-12 sm:h-12 shrink-0 flex items-center justify-center rounded-xl sm:rounded-2xl glass text-primary">                    {item.icon}
+
+
+
+            <div className="space-y-5">
+
+              {
+                contactInfo.map((item,index)=>(
+                  <div
+                    key={index}
+                    className="flex items-center gap-4"
+                  >
+
+                    <div className="w-12 h-12 rounded-2xl glass flex items-center justify-center text-primary">
+                      {item.icon}
+                    </div>
+
+
+                    <p className="text-ink-muted text-sm">
+                      {item.text}
+                    </p>
+
+
                   </div>
-                 <p className="text-sm sm:text-base text-ink-muted break-all">{item.text}</p>
-                </div>
-              ))}
+                ))
+              }
+
             </div>
+
+
+
 
             {/* SOCIAL */}
-            <div className="flex flex-wrap gap-3 pt-2">
-              {[
-                { icon: <Github size={18} />, link: "https://github.com/Shakwath" },
-                { icon: <Linkedin size={18} />, link: "#" },
-                { icon: <Twitter size={18} />, link: "#" },
-                { icon: <Instagram size={18} />, link: "#" },
-              ].map((s, i) => (
-                <a
-                  key={i}
-                  href={s.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="w-11 h-11 flex items-center justify-center rounded-2xl glass">
-                </a>
-              ))}
+
+            <div className="flex gap-4 pt-2">
+
+              {
+                socials.map((item,index)=>(
+
+                  <a
+
+                    key={index}
+
+                    href={item.link}
+
+                    target="_blank"
+
+                    rel="noreferrer"
+
+                    className="
+                    w-12 h-12 
+                    rounded-2xl 
+                    glass 
+                    flex 
+                    items-center 
+                    justify-center
+                    text-ink
+                    hover:text-primary
+                    hover:border-primary/40
+                    transition
+                    "
+
+                  >
+
+                    {item.icon}
+
+                  </a>
+
+                ))
+              }
+
             </div>
+
+
+
           </motion.div>
 
+
+
+
+
           {/* FORM */}
+
+
           <motion.form
+
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-           className="glass-card rounded-3xl p-5 sm:p-6 lg:p-8 space-y-5"
+
+            initial={{
+              opacity:0,
+              x:50
+            }}
+
+            whileInView={{
+              opacity:1,
+              x:0
+            }}
+
+            transition={{
+              duration:.7
+            }}
+
+            viewport={{
+              once:true
+            }}
+
+            className="glass-card rounded-3xl p-8 space-y-5"
+
           >
+
+
             <input
               name="name"
               placeholder="Your Name"
               className={inputClasses}
               required
             />
+
+
             <input
               name="email"
               type="email"
@@ -149,6 +323,8 @@ export default function Contact() {
               className={inputClasses}
               required
             />
+
+
             <textarea
               name="message"
               rows="5"
@@ -157,30 +333,56 @@ export default function Contact() {
               required
             />
 
+
             <motion.button
-              whileHover={{ scale: loading ? 1 : 1.02 }}
-              whileTap={{ scale: loading ? 1 : 0.97 }}
-              type="submit"
+
+              whileHover={{
+                scale: loading ? 1 : 1.03
+              }}
+
+              whileTap={{
+                scale: loading ? 1 : .97
+              }}
+
               disabled={loading}
+
               className={`w-full py-3.5 rounded-2xl font-semibold flex items-center justify-center gap-2 transition
-                ${
-                  loading
-                    ? "bg-white/5 text-ink-muted cursor-not-allowed"
-                    : "bg-gradient-to-r from-primary to-secondary text-base-bg shadow-glow-primary"
-                }`}
+              
+              ${
+                loading
+                ?
+                "bg-white/10 text-ink-muted"
+                :
+                "bg-gradient-to-r from-primary to-secondary text-base-bg"
+              }
+
+              `}
+
             >
-              {loading ? (
+
+              {
+                loading
+                ?
                 "Sending..."
-              ) : (
+                :
                 <>
-                  <Send size={18} />
+                  <Send size={18}/>
                   Send Message
                 </>
-              )}
+              }
+
+
             </motion.button>
+
+
           </motion.form>
+
+
         </div>
+
+
       </div>
+
     </section>
   );
 }
