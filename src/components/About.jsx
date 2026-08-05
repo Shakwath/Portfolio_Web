@@ -1,182 +1,220 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  FaBriefcase,
+  FaUserTie,
   FaGraduationCap,
   FaReact,
   FaNodeJs,
+  FaCheckCircle,
 } from "react-icons/fa";
-import { SiMongodb, SiExpress } from "react-icons/si";
+import { SiMongodb, SiExpress, SiJavascript, SiTailwindcss } from "react-icons/si";
 
 export default function About() {
-  const stats = [
-    { label: "Experience", value: "2+ Years" },
-    { label: "Projects", value: "15+ Completed" },
-    { label: "Tech Stack", value: "MERN Stack" },
-  ];
-
   const education = [
     {
       title: "International Islamic University Chittagong",
-      sub: "BSc in CSE (2023 - 2027)",
+      degree: "B.Sc. in Computer Science & Engineering",
+      year: "2023 - Present",
     },
     {
-      title: "Chittagong Govt City College",
-      sub: "2020 - 2021",
+      title: "Chittagong Govt. City College",
+      degree: "Higher Secondary Certificate (HSC)",
+      year: "2019 - 2020",
     },
     {
-      title: "Haji Mohammad Mohsin Govt High School",
-      sub: "2015 - 2019",
+      title: "Haji Mohammad Mohsin Govt. High School",
+      degree: "Secondary School Certificate (SSC)",
+      year: "2015 - 2018",
     },
   ];
 
-  const techIcons = [
-    { icon: <FaReact />, color: "text-secondary" },
-    { icon: <FaNodeJs />, color: "text-primary" },
-    { icon: <SiMongodb />, color: "text-primary" },
-    { icon: <SiExpress />, color: "text-ink" },
+
+  const learning = [
+    "Next.js",
+    "TypeScript",
+    "REST API Design",
+    "System Design",
+    "Docker",
+    "Cloud Deployment",
   ];
 
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-28 overflow-hidden text-ink"
+      className="relative py-24 overflow-hidden text-ink"
     >
-      {/* BACKGROUND */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute inset-0 bg-base-bg/55" />
-        <div className="absolute top-10 left-10 w-[320px] h-[320px] bg-primary/10 blur-[140px] rounded-full" />
-        <div className="absolute bottom-10 right-10 w-[320px] h-[320px] bg-secondary/10 blur-[140px] rounded-full" />
+      {/* Background */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-base-bg/60" />
+        <div className="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-primary/10 blur-[140px]" />
+        <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-secondary/10 blur-[140px]" />
         <div className="absolute inset-0 bg-grid" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-6">
-        {/* SECTION TITLE */}
+      <div className="max-w-7xl mx-auto px-6">
+        {/* Heading */}
         <motion.div
-          initial={{ opacity: 0, y: -30 }}
+          initial={{ opacity: 0, y: -40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: .7 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <p className="eyebrow text-secondary text-xs sm:text-sm mb-3">
-            MY JOURNEY
-          </p>
-          <h2 className="font-display text-4xl md:text-6xl font-bold leading-tight">
-            Experience &<span className="text-gradient"> Education</span>
+          <span className="uppercase tracking-[0.4em] text-xs text-secondary font-semibold">
+            ABOUT
+          </span>
+
+          <h2 className="mt-4 text-4xl md:text-6xl font-bold font-display">
+            Building
+            <span className="text-gradient"> Digital Experiences</span>
           </h2>
-          <div className="w-24 h-1 mx-auto mt-6 rounded-full bg-gradient-to-r from-primary to-secondary" />
+
+          <p className="max-w-3xl mx-auto mt-6 text-ink-muted leading-8">
+            Passionate Computer Science student dedicated to creating
+            modern, scalable and user-friendly web applications with
+            clean code, thoughtful design and continuous learning.
+          </p>
+
+          <div className="w-24 h-1 rounded-full bg-gradient-to-r from-primary to-secondary mx-auto mt-8"></div>
         </motion.div>
 
-        {/* STATS */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16">
-          {stats.map((item, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: -8, scale: 1.02 }}
-              transition={{ duration: 0.4, delay: i * 0.15 }}
-              viewport={{ once: true }}
-              className="glass-card relative overflow-hidden rounded-3xl p-7 text-center"
-            >
-              <h3 className="relative text-3xl font-bold text-ink font-display">
-                {item.value}
-              </h3>
-              <p className="relative text-ink-muted mt-2 text-sm tracking-wide">
-                {item.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* MAIN GRID */}
-        <div className="grid lg:grid-cols-2 gap-10">
-          {/* EXPERIENCE CARD */}
+        <div className="grid lg:grid-cols-2 gap-8">
+                    {/* ABOUT CARD */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="glass-card relative overflow-hidden rounded-3xl p-8"
+            className="glass-card rounded-3xl p-8 lg:p-10 border border-white/10"
           >
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center text-primary text-xl">
-                <FaBriefcase />
+            <div className="flex items-center gap-4 mb-8">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/20 flex items-center justify-center">
+                <FaUserTie className="text-2xl text-primary" />
               </div>
-              <h3 className="text-2xl font-bold text-primary font-display">
-                Experience
-              </h3>
+
+              <div>
+                <h3 className="text-2xl font-bold font-display text-ink">
+                  About Me
+                </h3>
+                <p className="text-sm text-ink-muted">
+                  Full Stack Developer • CSE Student
+                </p>
+              </div>
             </div>
 
-            <div className="relative border-l border-white/10 pl-6">
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-primary shadow-[0_0_20px_rgba(16,185,129,0.8)]"
-              />
-
-              <h4 className="text-xl font-semibold text-ink">
-                Full Stack Web Developer
-              </h4>
-              <p className="text-primary text-sm mt-1">2025 - Present</p>
-              <p className="mt-4 text-ink-muted leading-relaxed text-sm">
-                Building scalable and responsive full-stack web applications
-                using React, Node.js, Express, and MongoDB with modern
-                UI/UX and optimized performance.
+            {/* Quote */}
+            <div className="mb-8 rounded-2xl border border-primary/15 bg-primary/5 p-5">
+              <p className="italic leading-7 text-ink-muted">
+                “Building scalable web applications with clean code,
+                creative thinking, and continuous learning.”
               </p>
+            </div>
 
-              <div className="flex items-center gap-4 mt-6 text-2xl">
-                {techIcons.map((t, i) => (
+            {/* Who I Am */}
+            <div>
+              <h4 className="text-xl font-semibold text-ink mb-4">
+                Who I Am
+              </h4>
+
+              <p className="text-ink-muted leading-8">
+                I'm a Computer Science & Engineering student and Full Stack
+                Web Developer passionate about building modern, responsive,
+                and scalable web applications. I enjoy solving real-world
+                problems through technology and continuously improving my
+                skills in software development, system design, and modern
+                web technologies.
+              </p>
+            </div>
+
+            <hr className="border-white/10 my-8" />
+
+            {/* Currently Learning */}
+            <div>
+              <h4 className="text-xl font-semibold text-ink mb-5">
+                Currently Learning
+              </h4>
+
+              <div className="grid grid-cols-2 gap-3">
+                {learning.map((item, index) => (
                   <motion.div
-                    key={i}
-                    whileHover={{ scale: 1.2, rotate: 8 }}
-                    className={`w-12 h-12 rounded-2xl glass flex items-center justify-center ${t.color}`}
+                    key={index}
+                    whileHover={{ x: 5 }}
+                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-base-200/40 px-4 py-3 transition-all duration-300 hover:border-secondary/30"
                   >
-                    {t.icon}
+                    <FaCheckCircle className="text-primary text-sm" />
+
+                    <span className="text-sm text-ink">
+                      {item}
+                    </span>
                   </motion.div>
                 ))}
               </div>
             </div>
           </motion.div>
-
-          {/* EDUCATION */}
+                    {/* EDUCATION */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.7 }}
             viewport={{ once: true }}
-            className="glass-card relative overflow-hidden rounded-3xl p-8"
+            className="glass-card rounded-3xl p-8 lg:p-10 border border-white/10"
           >
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-2xl bg-secondary/10 border border-secondary/25 flex items-center justify-center text-secondary text-xl">
-                <FaGraduationCap />
+            <div className="flex items-center gap-4 mb-8">
+              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/20 to-primary/20 border border-secondary/20 flex items-center justify-center">
+                <FaGraduationCap className="text-2xl text-secondary" />
               </div>
-              <h3 className="text-2xl font-bold text-secondary font-display">
-                Education
-              </h3>
+
+              <div>
+                <h3 className="text-2xl font-bold font-display text-ink">
+                  Education
+                </h3>
+                <p className="text-sm text-ink-muted">
+                  Academic Background
+                </p>
+              </div>
             </div>
 
             <div className="space-y-5">
-              {education.map((edu, i) => (
+              {education.map((item, index) => (
                 <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.15 }}
-                  whileHover={{ scale: 1.02, x: 5 }}
-                  viewport={{ once: true }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:border-secondary/30"
+                  key={index}
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.25 }}
+                  className="rounded-2xl border border-white/10 bg-base-200/40 backdrop-blur-md p-6 hover:border-primary/30 hover:shadow-xl transition-all"
                 >
-                  <h4 className="text-lg font-semibold text-ink">
-                    {edu.title}
-                  </h4>
-                  <p className="text-sm text-ink-muted mt-2">{edu.sub}</p>
+                  <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div>
+                      <h4 className="text-lg font-semibold text-ink">
+                        {item.title}
+                      </h4>
+
+                      <p className="text-ink-muted mt-2">
+                        {item.degree}
+                      </p>
+                    </div>
+
+                    <span className="px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium whitespace-nowrap">
+                      {item.year}
+                    </span>
+                  </div>
                 </motion.div>
               ))}
             </div>
+
+            <div className="mt-8 rounded-2xl border border-secondary/10 bg-secondary/5 p-5">
+              <h4 className="font-semibold text-ink mb-2">
+                Academic Goal
+              </h4>
+
+              <p className="text-sm leading-7 text-ink-muted">
+                My academic journey has built a strong foundation in computer
+                science, algorithms, software engineering, and modern web
+                development. I continue to learn new technologies and apply
+                them by building practical, real-world projects.
+              </p>
+            </div>
           </motion.div>
-        </div>
+                  </div>
       </div>
     </section>
   );
