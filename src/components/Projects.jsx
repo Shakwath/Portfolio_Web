@@ -10,19 +10,44 @@ import {
   FaExternalLinkAlt,
 } from "react-icons/fa";
 
-import { SiFirebase, SiMongodb, SiTailwindcss } from "react-icons/si";
-
+import {
+  SiFirebase,
+  SiMongodb,
+  SiTailwindcss,
+  SiExpress,
+  SiTypescript,
+  SiPrisma,
+} from "react-icons/si";
 const techIcons = {
   React: <FaReact className="text-secondary" />,
   "Node.js": <FaNodeJs className="text-primary" />,
+  "Express.js": <SiExpress className="text-primary" />,
   MongoDB: <SiMongodb className="text-primary" />,
   Firebase: <SiFirebase className="text-accent" />,
   Vue: <FaVuejs className="text-primary-light" />,
   JavaScript: <FaJs className="text-accent" />,
+  TypeScript: <SiTypescript className="text-secondary" />,
   Tailwind: <SiTailwindcss className="text-secondary" />,
+  Prisma: <SiPrisma className="text-primary-light" />,
 };
 
 const projects = [
+  {
+    title: "CareerForge BD",
+    description:
+      "An AI-powered career assistant that analyzes CVs, evaluates ATS compatibility, identifies skill gaps, and provides personalized career roadmaps.",
+    tech: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Firebase",
+      "Tailwind",
+    ],
+
+    image: "https://i.ibb.co.com/5WwrPjYn/Mockup-Views-1x-PNG-20260809-747.png",
+    link: "https://careerforgebd-app.web.app/",
+  },
   {
     title: "Visa Navigation Site",
     description:
@@ -39,14 +64,7 @@ const projects = [
     image: "https://i.ibb.co.com/21780Mnk/Screenshot-2025-09-12-011402.png",
     link: "https://lively-sawine-2097e5.netlify.app/",
   },
-  {
-    title: "Learn Vocabulary",
-    description:
-      "Interactive vocabulary learning platform with pronunciation, categories, and tracking system.",
-    tech: ["JavaScript", "Firebase"],
-    image: "https://i.ibb.co.com/S44FgXbZ/Screenshot-2025-09-12-010929.png",
-    link: "https://a9-vocabullary-learn.web.app/",
-  },
+
 ];
 
 export default function Projects() {

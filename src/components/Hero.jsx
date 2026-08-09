@@ -89,7 +89,7 @@ export default function Hero() {
 
             {/* Decorative Ring */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-[340px] h-[340px] rounded-full border border-primary/15"></div>
+              <div className="w-[340px] h-[340px] rounded-3xl border border-primary/15"></div>
             </div>
 
             {/* Floating Image */}
@@ -102,12 +102,12 @@ export default function Hero() {
               }}
               className="relative"
             >
-              <div className="p-[4px] rounded-full bg-gradient-to-br from-primary via-secondary to-primary shadow-2xl">
-                <div className="rounded-full bg-base-bg p-2">
+              <div className="p-[4px] rounded-3xl bg-gradient-to-br from-primary via-secondary to-primary shadow-2xl">
+                <div className="rounded-3xl bg-base-bg p-2">
                   <img
                     src={PROFILE_IMAGE}
                     alt="MD Shakwath"
-                    className="w-72 h-72 md:w-80 md:h-80 rounded-full object-cover"
+                    className="w-72 h-72 md:w-80 md:h-80 rounded-3xl object-cover"
                   />
                 </div>
               </div>

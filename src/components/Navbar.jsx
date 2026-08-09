@@ -70,11 +70,8 @@ export default function Navbar() {
             onClick={() => scrollTo("home")}
             className="flex items-center gap-2 font-display font-bold text-lg text-ink"
           >
-            <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-glow-primary">
-              <span className="w-2.5 h-2.5 rounded-full bg-base-bg" />
-            </span>
-            <span className="hidden sm:inline">
-              Md <span className="text-gradient">Shakwath</span>
+            <span>
+              MD <span className="text-gradient">Shakwath</span>
             </span>
           </button>
 

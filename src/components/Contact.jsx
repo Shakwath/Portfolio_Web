@@ -12,7 +12,7 @@ import {
   FaGithub,
   FaLinkedin,
   FaInstagram,
-  FaTwitter,
+  FaFacebook,
 } from "react-icons/fa";
 
 export default function Contact() {
@@ -80,15 +80,15 @@ export default function Contact() {
     },
     {
       icon: <FaLinkedin size={20}/>,
-      link: "https://linkedin.com/",
+      link: "https://www.linkedin.com/in/mohammad-shakawath/",
     },
     {
-      icon: <FaTwitter size={20}/>,
-      link: "#",
+      icon: <FaFacebook size={20}/>,
+      link: "https://www.facebook.com/shakwathhossain.mohammad/",
     },
     {
       icon: <FaInstagram size={20}/>,
-      link: "#",
+      link: "https://www.instagram.com/shakawath__/",
     },
   ];
 

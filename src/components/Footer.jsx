@@ -1,4 +1,4 @@
-import { FaGithub, FaLinkedin, FaFacebook, FaHeart } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaFacebook, FaInstagram, FaHeart } from "react-icons/fa";
 import { HiArrowUp } from "react-icons/hi";
 
 const Footer = () => {
@@ -34,15 +34,19 @@ const Footer = () => {
           {[
             {
               icon: <FaGithub />,
-              link: "https://github.com/yourusername",
+              link: "https://github.com/Shakwath",
             },
             {
               icon: <FaLinkedin />,
-              link: "https://linkedin.com/in/yourusername",
+              link: "https://www.linkedin.com/in/mohammad-shakawath/",
             },
             {
               icon: <FaFacebook />,
-              link: "https://facebook.com/yourusername",
+              link: "https://www.facebook.com/shakwathhossain.mohammad/",
+            },
+            {
+              icon: <FaInstagram />,
+              link: "https://www.instagram.com/shakawath__/",
             },
           ].map((item, index) => (
             <a

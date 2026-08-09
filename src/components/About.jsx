@@ -17,14 +17,14 @@ export default function About() {
       year: "2023 - Present",
     },
     {
-      title: "Chittagong Govt. City College",
-      degree: "Higher Secondary Certificate (HSC)",
+      title: "Govt. City College, Chittagong",
+      degree: "Higher Secondary Certificate (HSC) — GPA 5.00",
       year: "2019 - 2020",
     },
     {
-      title: "Haji Mohammad Mohsin Govt. High School",
-      degree: "Secondary School Certificate (SSC)",
-      year: "2015 - 2018",
+      title: "Govt. Hajee Mohammad Mohsin School",
+      degree: "Secondary School Certificate (SSC) — GPA 5.00",
+      year: "2014 - 2018",
     },
   ];
 
@@ -182,20 +182,20 @@ export default function About() {
                   transition={{ duration: 0.25 }}
                   className="rounded-2xl border border-white/10 bg-base-200/40 backdrop-blur-md p-6 hover:border-primary/30 hover:shadow-xl transition-all"
                 >
-                  <div className="flex items-start justify-between gap-4 flex-wrap">
-                    <div>
-                      <h4 className="text-lg font-semibold text-ink">
-                        {item.title}
-                      </h4>
+                  <div className="flex flex-col gap-2">
+                    <h4 className="text-lg font-semibold text-ink">
+                      {item.title}
+                    </h4>
 
-                      <p className="text-ink-muted mt-2">
-                        {item.degree}
-                      </p>
+                    <p className="text-ink-muted">
+                      {item.degree}
+                    </p>
+
+                    <div className="mt-1">
+                      <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium inline-block">
+                        {item.year}
+                      </span>
                     </div>
-
-                    <span className="px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium whitespace-nowrap">
-                      {item.year}
-                    </span>
                   </div>
                 </motion.div>
               ))}
