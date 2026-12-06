@@ -1,198 +1,253 @@
 import React from "react";
 import { motion } from "framer-motion";
 import {
-  FaUserTie,
-  FaGraduationCap,
-  FaReact,
-  FaNodeJs,
-  FaCheckCircle,
-} from "react-icons/fa";
-import { SiMongodb, SiExpress, SiJavascript, SiTailwindcss } from "react-icons/si";
+  UserRound,
+  GraduationCap,
+  Sparkles,
+  Layers,
+  Cpu,
+  Globe,
+  Compass,
+  CheckCircle2,
+  BookOpen,
+} from "lucide-react";
+import SpotlightCard from "./SpotlightCard";
+import SectionHeader from "./SectionHeader";
+
+const education = [
+  {
+    title: "International Islamic University Chittagong",
+    degree: "B.Sc. in Computer Science & Engineering",
+    year: "2023 – Present",
+    current: true,
+    badge: "Ongoing",
+  },
+  {
+    title: "Govt. City College, Chittagong",
+    degree: "Higher Secondary Certificate (HSC)",
+    year: "2019 – 2020",
+    badge: "GPA 5.00",
+  },
+  {
+    title: "Govt. Hajee Mohammad Mohsin School",
+    degree: "Secondary School Certificate (SSC)",
+    year: "2014 – 2018",
+    badge: "GPA 5.00",
+  },
+];
+
+const learning = [
+  { name: "Next.js", category: "Framework" },
+  { name: "TypeScript", category: "Language" },
+  { name: "REST API Design", category: "Backend" },
+  { name: "System Design", category: "Architecture" },
+  { name: "Docker", category: "DevOps" },
+  { name: "Cloud Deployment", category: "Infrastructure" },
+];
+
+const corePillars = [
+  {
+    icon: Layers,
+    title: "Clean Architecture",
+    desc: "Modular, maintainable React & Node.js codebases.",
+  },
+  {
+    icon: Globe,
+    title: "Responsive UI/UX",
+    desc: "Smooth interfaces crafted for every screen size.",
+  },
+  {
+    icon: Cpu,
+    title: "Scalable APIs",
+    desc: "Reliable backend workflows with MongoDB & Express.",
+  },
+];
 
 export default function About() {
-  const education = [
-    {
-      title: "International Islamic University Chittagong",
-      degree: "B.Sc. in Computer Science & Engineering",
-      year: "2023 - Present",
-    },
-    {
-      title: "Govt. City College, Chittagong",
-      degree: "Higher Secondary Certificate (HSC) — GPA 5.00",
-      year: "2019 - 2020",
-    },
-    {
-      title: "Govt. Hajee Mohammad Mohsin School",
-      degree: "Secondary School Certificate (SSC) — GPA 5.00",
-      year: "2014 - 2018",
-    },
-  ];
-
-
-  const learning = [
-    "Next.js",
-    "TypeScript",
-    "REST API Design",
-    "System Design",
-    "Docker",
-    "Cloud Deployment",
-  ];
-
   return (
     <section
       id="about"
-      className="relative py-24 overflow-hidden text-ink"
+      className="relative py-24 sm:py-28 overflow-hidden text-ink"
     >
-      {/* Background */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-base-bg/60" />
-        <div className="absolute -top-20 -left-20 w-80 h-80 rounded-full bg-primary/10 blur-[140px]" />
-        <div className="absolute -bottom-20 -right-20 w-80 h-80 rounded-full bg-secondary/10 blur-[140px]" />
-        <div className="absolute inset-0 bg-grid" />
-      </div>
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <SectionHeader
+          eyebrow="About Me"
+          title="Building Modern"
+          highlight="Digital Experiences"
+          description="Passionate Computer Science student dedicated to creating scalable, responsive, and user-friendly web applications with clean code and thoughtful design."
+        />
 
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: -40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: .7 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="uppercase tracking-[0.4em] text-xs text-secondary font-semibold">
-            ABOUT
-          </span>
-
-          <h2 className="mt-4 text-4xl md:text-6xl font-bold font-display">
-            Building
-            <span className="text-gradient"> Digital Experiences</span>
-          </h2>
-
-          <p className="max-w-3xl mx-auto mt-6 text-ink-muted leading-8">
-            Passionate Computer Science student dedicated to creating
-            modern, scalable and user-friendly web applications with
-            clean code, thoughtful design and continuous learning.
-          </p>
-
-          <div className="w-24 h-1 rounded-full bg-gradient-to-r from-primary to-secondary mx-auto mt-8"></div>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-8">
-                    {/* ABOUT CARD */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="glass-card rounded-3xl p-8 lg:p-10 border border-white/10"
+        {/* BENTO GRID LAYOUT */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* CARD 1: WHO I AM (7 COLS) */}
+          <SpotlightCard
+            className="lg:col-span-7 p-7 sm:p-9"
+            spotlightColor="rgba(99, 102, 241, 0.16)"
+            delay={0.05}
           >
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-secondary/20 border border-primary/20 flex items-center justify-center">
-                <FaUserTie className="text-2xl text-primary" />
+            <div className="flex items-center justify-between gap-4 mb-7">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-light">
+                  <UserRound size={22} />
+                </div>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold font-display text-ink">
+                    Who I Am
+                  </h3>
+                  <p className="text-xs sm:text-sm text-ink-muted">
+                    Full Stack Developer • CSE Undergrad
+                  </p>
+                </div>
               </div>
-
-              <div>
-                <h3 className="text-2xl font-bold font-display text-ink">
-                  About Me
-                </h3>
-                <p className="text-sm text-ink-muted">
-                  Full Stack Developer • CSE Student
-                </p>
-              </div>
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 font-mono text-xs text-ink-muted">
+                <Sparkles size={12} className="text-secondary" />
+                MERN Specialist
+              </span>
             </div>
 
-            {/* Quote */}
-            <div className="mb-8 rounded-2xl border border-primary/15 bg-primary/5 p-5">
-              <p className="italic leading-7 text-ink-muted">
-                “Building scalable web applications with clean code,
-                creative thinking, and continuous learning.”
-              </p>
-            </div>
+            {/* Highlighted Quote */}
+            <blockquote className="mb-6 rounded-2xl border-l-2 border-primary bg-primary/[0.06] px-5 py-4 text-sm sm:text-base italic leading-relaxed text-ink/90">
+              &ldquo;Building scalable web applications with clean code, creative
+              thinking, and continuous learning.&rdquo;
+            </blockquote>
 
-            {/* Who I Am */}
-            <div>
-              <h4 className="text-xl font-semibold text-ink mb-4">
-                Who I Am
-              </h4>
+            <p className="text-ink-muted text-sm sm:text-base leading-relaxed">
+              I&apos;m a Computer Science &amp; Engineering student and Full Stack
+              Web Developer passionate about turning complex ideas into polished,
+              high-performing digital products. I love solving real-world
+              problems through software engineering, modern frontend craft, and
+              thoughtful system design.
+            </p>
 
-              <p className="text-ink-muted leading-8">
-                I'm a Computer Science & Engineering student and Full Stack
-                Web Developer passionate about building modern, responsive,
-                and scalable web applications. I enjoy solving real-world
-                problems through technology and continuously improving my
-                skills in software development, system design, and modern
-                web technologies.
-              </p>
-            </div>
-
-            <hr className="border-white/10 my-8" />
-
-            {/* Currently Learning */}
-            <div>
-              <h4 className="text-xl font-semibold text-ink mb-5">
-                Currently Learning
-              </h4>
-
-              <div className="grid grid-cols-2 gap-3">
-                {learning.map((item, index) => (
-                  <motion.div
-                    key={index}
-                    whileHover={{ x: 5 }}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-base-200/40 px-4 py-3 transition-all duration-300 hover:border-secondary/30"
+            {/* 3 Focus Pillars */}
+            <div className="grid sm:grid-cols-3 gap-3.5 mt-8 pt-6 border-t border-white/[0.08]">
+              {corePillars.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.title}
+                    className="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-4 transition-colors hover:border-primary/35"
                   >
-                    <FaCheckCircle className="text-primary text-sm" />
-
-                    <span className="text-sm text-ink">
-                      {item}
-                    </span>
-                  </motion.div>
-                ))}
-              </div>
+                    <Icon size={18} className="text-secondary mb-2.5" />
+                    <h4 className="text-sm font-semibold text-ink">
+                      {pillar.title}
+                    </h4>
+                    <p className="text-xs text-ink-muted mt-1 leading-relaxed">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-          </motion.div>
-                    {/* EDUCATION */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            viewport={{ once: true }}
-            className="glass-card rounded-3xl p-8 lg:p-10 border border-white/10"
-          >
-            <div className="flex items-center gap-4 mb-8">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-secondary/20 to-primary/20 border border-secondary/20 flex items-center justify-center">
-                <FaGraduationCap className="text-2xl text-secondary" />
-              </div>
+          </SpotlightCard>
 
+          {/* CARD 2: CURRENTLY LEARNING (5 COLS) */}
+          <SpotlightCard
+            className="lg:col-span-5 p-7 sm:p-9"
+            spotlightColor="rgba(56, 189, 248, 0.16)"
+            delay={0.12}
+          >
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 rounded-2xl bg-secondary/15 border border-secondary/30 flex items-center justify-center text-secondary">
+                <Compass size={22} />
+              </div>
               <div>
-                <h3 className="text-2xl font-bold font-display text-ink">
-                  Education
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-ink">
+                  Currently Learning
                 </h3>
-                <p className="text-sm text-ink-muted">
-                  Academic Background
+                <p className="text-xs sm:text-sm text-ink-muted">
+                  Active Growth Roadmap
                 </p>
               </div>
             </div>
 
-            <div className="space-y-5">
+            <p className="text-sm text-ink-muted leading-relaxed mb-6">
+              Expanding my engineering toolkit beyond core MERN into production
+              architecture, type safety, and cloud-native delivery.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {learning.map((item, idx) => (
+                <motion.div
+                  key={item.name}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: 0.15 + idx * 0.05 }}
+                  whileHover={{ y: -3, x: 2 }}
+                  className="rounded-2xl bg-white/[0.03] border border-white/[0.08] px-4 py-3.5 flex items-start gap-3 hover:border-secondary/40 hover:bg-secondary/[0.06] transition-all"
+                >
+                  <CheckCircle2
+                    size={16}
+                    className="text-primary-light mt-0.5 shrink-0"
+                  />
+                  <div>
+                    <p className="text-sm font-semibold text-ink leading-tight">
+                      {item.name}
+                    </p>
+                    <p className="text-[11px] font-mono text-ink-faint mt-1">
+                      {item.category}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </SpotlightCard>
+
+          {/* CARD 3: EDUCATION TIMELINE (8 COLS) */}
+          <SpotlightCard
+            className="lg:col-span-8 p-7 sm:p-9"
+            spotlightColor="rgba(99, 102, 241, 0.14)"
+            delay={0.16}
+          >
+            <div className="flex items-center gap-4 mb-8">
+              <div className="w-12 h-12 rounded-2xl bg-accent/15 border border-accent/30 flex items-center justify-center text-accent">
+                <GraduationCap size={22} />
+              </div>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold font-display text-ink">
+                  Academic Journey
+                </h3>
+                <p className="text-xs sm:text-sm text-ink-muted">
+                  Education &amp; Foundation
+                </p>
+              </div>
+            </div>
+
+            <div className="relative pl-6 sm:pl-7 space-y-5 before:content-[''] before:absolute before:left-[9px] before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-primary before:via-secondary/60 before:to-white/10">
               {education.map((item, index) => (
                 <motion.div
-                  key={index}
-                  whileHover={{ y: -5 }}
-                  transition={{ duration: 0.25 }}
-                  className="rounded-2xl border border-white/10 bg-base-200/40 backdrop-blur-md p-6 hover:border-primary/30 hover:shadow-xl transition-all"
+                  key={item.title}
+                  initial={{ opacity: 0, x: -16 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: 0.1 + index * 0.08 }}
+                  className="relative rounded-2xl bg-white/[0.03] border border-white/[0.08] p-5 hover:border-primary/35 hover:bg-white/[0.05] transition-all"
                 >
-                  <div className="flex flex-col gap-2">
-                    <h4 className="text-lg font-semibold text-ink">
-                      {item.title}
-                    </h4>
+                  {/* Timeline Node */}
+                  <span
+                    className={`absolute -left-[25px] sm:-left-[29px] top-6 w-3.5 h-3.5 rounded-full border-2 border-base-bg ${
+                      item.current
+                        ? "bg-primary shadow-[0_0_12px_rgba(99,102,241,0.9)]"
+                        : "bg-secondary/80"
+                    }`}
+                  />
 
-                    <p className="text-ink-muted">
-                      {item.degree}
-                    </p>
+                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div>
+                      <h4 className="text-base sm:text-lg font-bold text-ink">
+                        {item.title}
+                      </h4>
+                      <p className="text-sm text-ink-muted mt-1">
+                        {item.degree}
+                      </p>
+                    </div>
 
-                    <div className="mt-1">
-                      <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium inline-block">
+                    <div className="flex flex-wrap items-center gap-2 shrink-0 mt-1 sm:mt-0">
+                      <span className="px-2.5 py-1 rounded-lg bg-primary/15 border border-primary/25 font-mono text-[11px] font-medium text-primary-light">
+                        {item.badge}
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-[11px] text-ink-muted">
                         {item.year}
                       </span>
                     </div>
@@ -200,21 +255,54 @@ export default function About() {
                 </motion.div>
               ))}
             </div>
+          </SpotlightCard>
 
-            <div className="mt-8 rounded-2xl border border-secondary/10 bg-secondary/5 p-5">
-              <h4 className="font-semibold text-ink mb-2">
+          {/* CARD 4: ACADEMIC GOAL & FOCUS (4 COLS) */}
+          <SpotlightCard
+            className="lg:col-span-4 p-7 sm:p-9 flex flex-col justify-between"
+            spotlightColor="rgba(167, 139, 250, 0.18)"
+            delay={0.22}
+          >
+            <div>
+              <div className="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary-light mb-6">
+                <BookOpen size={22} />
+              </div>
+
+              <h3 className="text-xl sm:text-2xl font-bold font-display text-ink mb-3">
                 Academic Goal
-              </h4>
+              </h3>
 
-              <p className="text-sm leading-7 text-ink-muted">
+              <p className="text-sm leading-relaxed text-ink-muted">
                 My academic journey has built a strong foundation in computer
                 science, algorithms, software engineering, and modern web
-                development. I continue to learn new technologies and apply
-                them by building practical, real-world projects.
+                development. I continuously bridge theory with practice by
+                shipping real-world full-stack applications.
               </p>
             </div>
-          </motion.div>
-                  </div>
+
+            <div className="mt-8 pt-6 border-t border-white/[0.08]">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-ink-faint mb-3">
+                Core CS Focus
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  "Data Structures",
+                  "Algorithms",
+                  "Software Engineering",
+                  "Full-Stack Systems",
+                  "Problem Solving",
+                ].map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.09] text-xs font-medium text-ink/90"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </SpotlightCard>
+        </div>
       </div>
     </section>
   );
